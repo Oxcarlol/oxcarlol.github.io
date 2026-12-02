@@ -108,6 +108,10 @@
   .pix { display: none; margin-top: 18px; background: var(--fundo2); border: 1px solid rgba(37,211,102,.45); border-radius: var(--raio); padding: 20px; }
   .pix.aberto { display: block; }
   .pix h3 { margin: 0 0 12px; color: #8ff0b4; font-size: 18px; }
+  .qr { display: flex; gap: 16px; align-items: center; margin: 0 0 14px; }
+  .qr img { width: 170px; height: 170px; border-radius: 10px; background: #fff; padding: 6px; flex: none; }
+  .qr span { color: var(--texto2); font-size: 14.5px; }
+  @media (max-width: 480px) { .qr { flex-direction: column; text-align: center; } }
   .pix ol { padding-left: 20px; margin: 0 0 14px; }
   .pix li { margin-bottom: 8px; }
   .codigo { display: flex; gap: 8px; margin: 8px 0 4px; }
@@ -242,8 +246,9 @@
 
           <div class="pix" id="pix">
             <h3>Pague com Pix e receba o PDF</h3>
+            <div class="qr"><img src="img/pix-ebook.svg" alt="QR code do Pix de R$ 7,90"><span>Está no computador? Aponte a câmera do app do banco para o QR code. No celular, use o código abaixo.</span></div>
             <ol>
-              <li>Copie o código abaixo (o valor de R$ 7,90 já está nele).</li>
+              <li>Escaneie o QR code ou copie o código abaixo (o valor de R$ 7,90 já está nele).</li>
               <li>No app do seu banco: <b>Pix → Pix Copia e Cola</b> → cole o código e confirme.</li>
               <li>Me mande o comprovante e diga se quer receber o PDF <b>por e-mail ou pelo WhatsApp</b>.</li>
             </ol>
@@ -288,11 +293,11 @@
 <script>
 /* ======= CONFIGURAÇÃO: preencha aqui ======= */
 const CONFIG = {
-  whatsapp: "",            // só números, com 55 e DDD. Ex.: "5511999998888"
-  discord: "",             // seu usuário do Discord (ou um convite do servidor: https://discord.gg/...)
-  pixChave: "",            // chave Pix (e-mail, CPF, celular com +55 ou aleatória)
-  pixNome: "",             // nome do recebedor, sem acento (até 25 letras)
-  pixCidade: "",           // cidade, sem acento (até 15 letras)
+  whatsapp: "5555996437061",         // só números, com 55 e DDD. Ex.: "5511999998888"
+  discord: "oxcarlol",         // seu usuário do Discord (ou um convite do servidor: https://discord.gg/...)
+  pixChave: "17084ee8-d871-47ad-a153-80274cc896a1",         // chave Pix (e-mail, CPF, celular com +55 ou aleatória)
+  pixNome: "Oscar Barcellos Machado",         // nome do recebedor, sem acento (até 25 letras)
+  pixCidade: "Uruguaiana",         // cidade, sem acento (até 15 letras)
   precoEbook: "7.90",
   opgg: "https://op.gg/lol/summoners/br/Oxcarlol-Oxcar"
 };
