@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxcarlol · Coach de selva (Mestre) e ebook "Como sair do low elo"</title>
+<meta name="description" content="Aulas de coach de League of Legends com um jungler Mestre do BR: análise da sua partida e plano para subir. Ebook Como sair do low elo por R$ 7,90.">
+<meta property="og:title" content="Oxcarlol · Coach de selva (Mestre)">
+<meta property="og:description" content="Aula de coach de LoL: R$ 40/h ou 2 aulas por R$ 60. Ebook Como sair do low elo: R$ 7,90.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f0c18">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #0d0a15; --fundo2: #161021; --fundo3: #1f1630;
+    --roxo: #8a3ff0; --roxo-claro: #b98cff; --ouro: #d6a537; --ouro-claro: #f3d58a;
+    --texto: #ece7f5; --texto2: #b3aac6; --verde: #25d366; --discord: #5865f2;
+    --raio: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.55; font-size: 16px; }
+  a { color: var(--ouro-claro); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .serif { font-family: "Cinzel", "Perpetua Titling MT", "Trajan Pro", Georgia, serif; letter-spacing: .05em; }
+
+  /* topo */
+  header.topo { position: sticky; top: 0; z-index: 10; background: rgba(13,10,21,.88); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(214,165,55,.18); }
+  header.topo .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ouro-claro); font-weight: 700; }
+  .marca img { width: 36px; height: 36px; }
+  .marca span { font-family: "Cinzel", "Perpetua Titling MT", Georgia, serif; letter-spacing: .12em; font-size: 18px; }
+  nav a { color: var(--texto2); text-decoration: none; margin-left: 18px; font-size: 15px; }
+  nav a:hover { color: var(--ouro-claro); }
+  @media (max-width: 560px) { nav a.esconde { display: none; } }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 56px 0 64px; text-align: center;
+    background: radial-gradient(ellipse at 50% 20%, #3a1466 0%, #1a0f2c 48%, var(--fundo) 100%); }
+  .hero img.logo { width: 168px; margin: 0 auto 14px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)); }
+  .selo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid rgba(185,140,255,.45); border-radius: 999px; color: var(--roxo-claro); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
+  .hero h1 { max-width: 760px; margin: 0 auto 10px; font-size: clamp(30px, 7vw, 56px); line-height: 1.08;
+    background: linear-gradient(180deg, #fff3cf, #e9b955 55%, #a8742a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.sub { max-width: 640px; margin: 0 auto 26px; color: var(--texto); font-size: clamp(16px, 2.4vw, 19px); }
+  .botoes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; font-family: inherit; }
+  .btn-ouro { background: linear-gradient(180deg, #f3d58a, #d6a537); color: #23170a; box-shadow: 0 6px 18px rgba(214,165,55,.25); }
+  .btn-roxo { background: var(--fundo3); color: var(--texto); border: 1px solid rgba(185,140,255,.5); }
+  .btn-whats { background: var(--verde); color: #062b14; }
+  .btn-discord { background: var(--discord); color: #fff; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+  /* provas */
+  .provas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: -30px; position: relative; }
+  @media (max-width: 760px) { .provas { grid-template-columns: repeat(2, 1fr); } }
+  .prova { background: var(--fundo2); border: 1px solid rgba(214,165,55,.22); border-radius: var(--raio); padding: 16px; text-align: center; }
+  .prova b { display: block; font-size: 24px; color: var(--ouro-claro); font-family: "Cinzel", "Perpetua Titling MT", Georgia, serif; }
+  .prova span { font-size: 13.5px; color: var(--texto2); }
+
+  section.bloco { padding: 64px 0 8px; }
+  .titulo-bloco { margin: 0 0 6px; font-size: clamp(24px, 4.5vw, 36px); color: var(--ouro-claro); }
+  .linha { height: 3px; width: 64px; background: linear-gradient(90deg, var(--ouro), transparent); margin: 0 0 22px; }
+  .intro { color: var(--texto2); max-width: 720px; margin: 0 0 24px; }
+
+  .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .grade2 { grid-template-columns: 1fr; } }
+  .cartao { background: var(--fundo2); border: 1px solid rgba(138,63,240,.35); border-radius: var(--raio); padding: 22px; }
+  .cartao h3 { margin: 0 0 10px; color: var(--roxo-claro); font-size: 18px; }
+  .cartao ul { margin: 0; padding-left: 20px; }
+  .cartao li { margin-bottom: 7px; }
+
+  /* preços */
+  .precos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  @media (max-width: 620px) { .precos { grid-template-columns: 1fr; } }
+  .preco { position: relative; background: var(--fundo2); border: 1px solid rgba(255,255,255,.1); border-radius: var(--raio); padding: 24px; text-align: center; }
+  .preco.destaque { border: 2px solid var(--ouro); background: linear-gradient(180deg, #241833, var(--fundo2)); }
+  .preco .tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--ouro); color: #23170a; font-size: 12px; font-weight: 800; letter-spacing: .1em; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
+  .preco h4 { margin: 0 0 6px; font-size: 17px; color: var(--texto); }
+  .preco .valor { font-size: 42px; font-weight: 800; color: var(--ouro-claro); line-height: 1.1; }
+  .preco .valor small { font-size: 16px; font-weight: 600; color: var(--texto2); }
+  .preco p { color: var(--texto2); margin: 8px 0 0; font-size: 14.5px; }
+
+  .passos { counter-reset: passo; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 26px 0; padding: 0; list-style: none; }
+  @media (max-width: 760px) { .passos { grid-template-columns: 1fr 1fr; } }
+  .passos li { counter-increment: passo; background: var(--fundo2); border-radius: var(--raio); padding: 16px; border: 1px solid rgba(255,255,255,.07); font-size: 14.5px; }
+  .passos li::before { content: counter(passo); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--roxo); color: #fff; font-weight: 800; margin-bottom: 8px; }
+  .passos b { display: block; color: var(--texto); margin-bottom: 2px; }
+  .passos span { color: var(--texto2); }
+
+  .contato { background: var(--fundo3); border: 1px solid rgba(214,165,55,.3); border-radius: var(--raio); padding: 22px; text-align: center; }
+  .contato p { margin: 0 0 14px; color: var(--texto2); }
+
+  /* ebook */
+  .ebook { display: grid; grid-template-columns: 300px 1fr; gap: 34px; align-items: start; }
+  @media (max-width: 760px) { .ebook { grid-template-columns: 1fr; } .ebook .capa { max-width: 260px; margin: 0 auto; } }
+  .ebook .capa img { border-radius: 8px; box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(214,165,55,.35); transform: rotate(-2deg); }
+  .ebook ul { padding-left: 20px; margin: 0 0 18px; }
+  .ebook li { margin-bottom: 6px; }
+  .ebook .valor { font-size: 40px; font-weight: 800; color: var(--ouro-claro); margin: 4px 0 14px; }
+  .ebook .valor small { font-size: 15px; color: var(--texto2); font-weight: 600; }
+
+  .pix { display: none; margin-top: 18px; background: var(--fundo2); border: 1px solid rgba(37,211,102,.45); border-radius: var(--raio); padding: 20px; }
+  .pix.aberto { display: block; }
+  .pix h3 { margin: 0 0 12px; color: #8ff0b4; font-size: 18px; }
+  .pix ol { padding-left: 20px; margin: 0 0 14px; }
+  .pix li { margin-bottom: 8px; }
+  .codigo { display: flex; gap: 8px; margin: 8px 0 4px; }
+  .codigo input { flex: 1; min-width: 0; background: #0b0812; border: 1px solid rgba(255,255,255,.15); color: var(--texto); border-radius: 10px; padding: 12px; font-family: Consolas, monospace; font-size: 13px; }
+  .ok { color: #8ff0b4; font-size: 14px; min-height: 20px; }
+
+  /* faq */
+  details { background: var(--fundo2); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--texto); }
+  details p { color: var(--texto2); margin: 10px 0 0; }
+
+  footer { margin-top: 70px; padding: 30px 0 40px; border-top: 1px solid rgba(214,165,55,.18); color: var(--texto2); font-size: 13.5px; text-align: center; }
+  footer .links { margin-bottom: 14px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+  footer .aviso { max-width: 720px; margin: 0 auto; font-size: 12px; opacity: .8; }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="img/logo.png" alt=""><span>OXCARLOL</span></a>
+    <nav>
+      <a href="#coach">Coach</a>
+      <a href="#ebook">Ebook</a>
+      <a class="esconde" href="#duvidas">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <img class="logo" src="img/logo.png" alt="Touro com coroa, símbolo do Oxcarlol">
+      <div class="selo">Mestre · Selva · Servidor BR</div>
+      <h1 class="serif">Suba de elo com quem já fez o caminho</h1>
+      <p class="sub">Eu passei três anos preso entre Platina e Esmeralda. Em 2026 cheguei ao <b>Mestre</b> jogando só na selva. Agora eu te mostro, na sua partida, o que está te segurando.</p>
+      <div class="botoes">
+        <a class="btn btn-ouro" href="#coach">Quero uma aula de coach</a>
+        <a class="btn btn-roxo" href="#ebook">Ebook por R$ 7,90</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="provas">
+      <div class="prova"><b>Mestre</b><span>na solo/duo, servidor BR</span></div>
+      <div class="prova"><b>12 anos</b><span>jogando League of Legends</span></div>
+      <div class="prova"><b>60%</b><span>de vitória de Naafiri em 181 partidas</span></div>
+      <div class="prova"><b>Selva</b><span>Naafiri, Evelynn e Wukong</span></div>
+    </div>
+    <p style="text-align:center;margin:14px 0 0;font-size:14px;color:var(--texto2)">Confira o elo: <a id="link-opgg" href="#" target="_blank" rel="noopener">op.gg de Oxcarlol#Oxcar</a></p>
+  </div>
+
+  <!-- COACH -->
+  <section class="bloco" id="coach">
+    <div class="wrap">
+      <h2 class="titulo-bloco serif">Aula de coach</h2>
+      <div class="linha"></div>
+      <p class="intro">O que mais acelerou a minha subida foi alguém de elo alto olhar uma partida minha e mostrar, minuto a minuto, onde eu jogava a vitória fora. É isso que eu faço com você.</p>
+
+      <div class="grade2">
+        <div class="cartao">
+          <h3>O que você recebe</h3>
+          <ul>
+            <li><b>Análise de uma partida sua</b>, minuto a minuto: mortes, objetivos, o que fazer depois de cada abate.</li>
+            <li><b>Os 2 ou 3 erros que mais te custam LP</b>, sem enrolação.</li>
+            <li><b>Plano de foco</b> para as próximas semanas, com como medir se está funcionando.</li>
+            <li><b>Suas dúvidas respondidas</b>: campeão, rota de selva, draft, mentalidade.</li>
+          </ul>
+        </div>
+        <div class="cartao">
+          <h3>Para quem é</h3>
+          <ul>
+            <li>Quem está <b>preso no mesmo elo</b> há tempo e não sabe por quê.</li>
+            <li>Quem <b>ganha a rota e perde o jogo</b>.</li>
+            <li><b>Junglers</b> de qualquer elo, e jogadores de outras rotas que querem entender mapa e objetivos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="precos">
+        <div class="preco">
+          <h4>1 aula</h4>
+          <div class="valor">R$ 40</div>
+          <p>1 hora de aula, ao vivo.</p>
+        </div>
+        <div class="preco destaque">
+          <span class="tag">Mais vantajoso</span>
+          <h4>Pacote com 2 aulas</h4>
+          <div class="valor">R$ 60 <small>(R$ 30 cada)</small></div>
+          <p>A 2ª aula serve para ver se você corrigiu o que vimos na 1ª.</p>
+        </div>
+      </div>
+
+      <ol class="passos">
+        <li><b>Me chama</b><span>No WhatsApp ou no Discord, como preferir.</span></li>
+        <li><b>Combinamos o horário</b><span>E qual partida sua vamos analisar.</span></li>
+        <li><b>Pagamento por Pix</b><span>Antes da aula, para garantir o horário.</span></li>
+        <li><b>Aula ao vivo</b><span>Em chamada, com a sua partida na tela.</span></li>
+      </ol>
+
+      <div class="contato">
+        <p>Escolha por onde quer falar comigo:</p>
+        <div class="botoes">
+          <a class="btn btn-whats" id="btn-whats-coach" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-discord" id="btn-discord" href="#" target="_blank" rel="noopener">Discord</a>
+        </div>
+        <p class="ok" id="aviso-discord" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EBOOK -->
+  <section class="bloco" id="ebook">
+    <div class="wrap">
+      <h2 class="titulo-bloco serif">Ebook: Como sair do low elo</h2>
+      <div class="linha"></div>
+      <div class="ebook">
+        <div class="capa"><img src="img/ebook-capa.jpg" alt="Capa do ebook Como sair do low elo"></div>
+        <div>
+          <p class="intro" style="margin-bottom:14px">Tudo o que eu mudei no meu jogo para sair do Platina e chegar ao Mestre, em 19 páginas diretas ao ponto. PDF para ler no celular ou imprimir.</p>
+          <ul>
+            <li><b>Morrer menos:</b> as 5 perguntas antes de entrar em qualquer luta.</li>
+            <li><b>A matemática da subida:</b> por que 55% de vitória muda tudo.</li>
+            <li><b>Transformar vantagem em vitória</b> e fechar o jogo com o Barão.</li>
+            <li><b>O relógio da partida em 2026</b>: tempos de dragão, larvas, Arauto e Barão.</li>
+            <li><b>Rotina de sessão</b>, anti-tilt e o "modo automático".</li>
+            <li><b>Capítulos para selva e para rota</b>, revisão de replay e checklists.</li>
+          </ul>
+          <div class="valor">R$ 7,90 <small>pagamento por Pix</small></div>
+          <button class="btn btn-ouro" id="btn-comprar" type="button">Comprar com Pix</button>
+
+          <div class="pix" id="pix">
+            <h3>Pague com Pix e receba o PDF</h3>
+            <ol>
+              <li>Copie o código abaixo (o valor de R$ 7,90 já está nele).</li>
+              <li>No app do seu banco: <b>Pix → Pix Copia e Cola</b> → cole o código e confirme.</li>
+              <li>Me mande o comprovante e diga se quer receber o PDF <b>por e-mail ou pelo WhatsApp</b>.</li>
+            </ol>
+            <div class="codigo">
+              <input id="pix-codigo" readonly value="" aria-label="Código Pix copia e cola">
+              <button class="btn btn-roxo" id="btn-copiar" type="button">Copiar</button>
+            </div>
+            <div class="ok" id="ok-copiar"></div>
+            <p style="color:var(--texto2);font-size:14px;margin:8px 0 14px" id="pix-chave-texto"></p>
+            <a class="btn btn-whats" id="btn-whats-ebook" href="#" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bloco" id="duvidas">
+    <div class="wrap">
+      <h2 class="titulo-bloco serif">Dúvidas</h2>
+      <div class="linha"></div>
+      <details><summary>Como é a aula?</summary><p>Uma chamada ao vivo de cerca de 1 hora pelo Discord. Assistimos juntos a uma partida sua (você me manda antes qual é), eu paro nos momentos importantes e explico o que fazer diferente. No fim você sai com um plano de foco.</p></details>
+      <details><summary>Preciso ser jungler?</summary><p>Não. A selva é a minha especialidade, então quem joga de jungle aproveita mais, mas mapa, objetivos, mortes e fechar o jogo valem para qualquer rota.</p></details>
+      <details><summary>Serve para qualquer elo?</summary><p>Sim. Do Ferro ao Diamante, os erros que mais custam LP são parecidos: morrer demais, não converter vantagem e não fechar o jogo.</p></details>
+      <details><summary>Como eu recebo o ebook?</summary><p>Depois que eu confirmar o Pix, mando o PDF pelo e-mail ou pelo WhatsApp, como você preferir.</p></details>
+      <details><summary>Como funciona o pacote de 2 aulas?</summary><p>Você paga R$ 60 e marcamos as duas. O ideal é deixar uma ou duas semanas entre elas, para dar tempo de aplicar o que vimos na primeira.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a id="link-youtube" href="https://www.youtube.com/@oxcarlol" target="_blank" rel="noopener">YouTube</a>
+      <a href="#coach">Coach</a>
+      <a href="#ebook">Ebook</a>
+    </div>
+    <p class="aviso">Oxcarlol não é endossado pela Riot Games e não reflete as opiniões da Riot Games nem de ninguém envolvido oficialmente na produção ou gestão de League of Legends. League of Legends e Riot Games são marcas registradas da Riot Games, Inc.</p>
+  </div>
+</footer>
+
+<script>
+/* ======= CONFIGURAÇÃO: preencha aqui ======= */
+const CONFIG = {
+  whatsapp: "",            // só números, com 55 e DDD. Ex.: "5511999998888"
+  discord: "",             // seu usuário do Discord (ou um convite do servidor: https://discord.gg/...)
+  pixChave: "",            // chave Pix (e-mail, CPF, celular com +55 ou aleatória)
+  pixNome: "",             // nome do recebedor, sem acento (até 25 letras)
+  pixCidade: "",           // cidade, sem acento (até 15 letras)
+  precoEbook: "7.90",
+  opgg: "https://op.gg/lol/summoners/br/Oxcarlol-Oxcar"
+};
+/* =========================================== */
+
+function semAcento(s, max) {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, "").toUpperCase().slice(0, max);
+}
+function campo(id, valor) { return id + String(valor.length).padStart(2, "0") + valor; }
+function crc16(str) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, "0");
+}
+function pixCopiaECola(chave, nome, cidade, valor, txid) {
+  const conta = campo("00", "br.gov.bcb.pix") + campo("01", chave);
+  let p = campo("00", "01") + campo("26", conta) + campo("52", "0000") + campo("53", "986") +
+          campo("54", valor) + campo("58", "BR") + campo("59", semAcento(nome, 25)) + campo("60", semAcento(cidade, 15)) +
+          campo("62", campo("05", txid)) + "6304";
+  return p + crc16(p);
+}
+function linkWhats(texto) {
+  return CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto) : null;
+}
+function desativar(el, rotulo) { el.setAttribute("aria-disabled", "true"); el.removeAttribute("href"); el.textContent = rotulo; }
+
+document.getElementById("link-opgg").href = CONFIG.opgg;
+
+const wCoach = linkWhats("Oi! Vim pelo site e quero saber da aula de coach de LoL.");
+const bwc = document.getElementById("btn-whats-coach");
+if (wCoach) bwc.href = wCoach; else desativar(bwc, "WhatsApp (em breve)");
+
+const bd = document.getElementById("btn-discord");
+if (!CONFIG.discord) desativar(bd, "Discord (em breve)");
+else if (/^https?:\/\//.test(CONFIG.discord)) bd.href = CONFIG.discord;
+else {
+  bd.href = "#";
+  bd.removeAttribute("target");
+  bd.textContent = "Discord: " + CONFIG.discord;
+  bd.addEventListener("click", e => {
+    e.preventDefault();
+    navigator.clipboard?.writeText(CONFIG.discord);
+    document.getElementById("aviso-discord").textContent = "Usuário copiado! No Discord, adicione " + CONFIG.discord + " como amigo e me chame.";
+  });
+}
+
+const pixOk = CONFIG.pixChave && CONFIG.pixNome && CONFIG.pixCidade;
+const comprar = document.getElementById("btn-comprar");
+if (!pixOk) { comprar.disabled = true; comprar.setAttribute("aria-disabled", "true"); comprar.textContent = "Vendas abrem em breve"; }
+else {
+  document.getElementById("pix-codigo").value = pixCopiaECola(CONFIG.pixChave, CONFIG.pixNome, CONFIG.pixCidade, CONFIG.precoEbook, "EBOOK");
+  document.getElementById("pix-chave-texto").textContent = "Prefere digitar? Chave Pix: " + CONFIG.pixChave + " (valor: R$ 7,90).";
+  comprar.addEventListener("click", () => { const p = document.getElementById("pix"); p.classList.add("aberto"); p.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+}
+document.getElementById("btn-copiar").addEventListener("click", async () => {
+  const campoPix = document.getElementById("pix-codigo");
+  try { await navigator.clipboard.writeText(campoPix.value); } catch { campoPix.select(); document.execCommand("copy"); }
+  document.getElementById("ok-copiar").textContent = "Código copiado! Agora cole no app do banco em Pix Copia e Cola.";
+});
+const wEbook = linkWhats("Oi! Comprei o ebook Como sair do low elo (R$ 7,90). Segue o comprovante. Quero receber o PDF por: ");
+const bwe = document.getElementById("btn-whats-ebook");
+if (wEbook) bwe.href = wEbook; else desativar(bwe, "WhatsApp (em breve)");
+</script>
+</body>
+</html>
